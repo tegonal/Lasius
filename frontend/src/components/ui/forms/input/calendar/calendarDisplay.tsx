@@ -42,7 +42,14 @@ export const CalendarDisplay: React.FC<Props> = ({ value, onChange }) => {
   const { t, i18n } = useTranslation('common')
   const [originalTime, setOrignalTime] = useState<number[]>([0, 0])
 
-  const { period: currentMonth, next, previous, goToDate } = useCalendarNavigation(value, 'month')
+  // Paging months here must stay local to the picker: syncing to the calendar store would change
+  // the page's selected day behind the open form (and unmount e.g. a booking edit modal).
+  const {
+    period: currentMonth,
+    next,
+    previous,
+    goToDate,
+  } = useCalendarNavigation(value, 'month', false)
   const { selectedDay, selectDay, selectToday, isDaySelected } = useCalendarSelection(value, false)
   const topFiller = useCalendarGridOffset(currentMonth[0])
 
