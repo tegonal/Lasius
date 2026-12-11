@@ -25,7 +25,18 @@ import { useCalendarActions } from 'stores/calendarStore'
 
 type ViewType = 'month' | 'week'
 
-export const useCalendarNavigation = (initialDate: IsoDateString, viewType: ViewType) => {
+/**
+ * Manages the visible month/week of a calendar.
+ *
+ * @param syncWithStore - when true (default), paging to the next/previous period also moves the
+ *   app-wide selected date in the calendar store. Pass false for self-contained pickers (e.g. the
+ *   date picker inside a booking form) that must not change the page behind them.
+ */
+export const useCalendarNavigation = (
+  initialDate: IsoDateString,
+  viewType: ViewType,
+  syncWithStore = true,
+) => {
   const { setSelectedDate } = useCalendarActions()
   const [period, setPeriod] = useState<IsoDateString[]>(
     viewType === 'month' ? getMonthOfDate(initialDate) : getWeekOfDate(initialDate),
@@ -45,10 +56,12 @@ export const useCalendarNavigation = (initialDate: IsoDateString, viewType: View
         viewType === 'month' ? addMonths(currentFirst, 1) : addWeeks(currentFirst, 1)
       const nextPeriodFormatted = formatISOLocale(nextPeriod)
       // Update selected date in store so stats update
-      setSelectedDate(nextPeriodFormatted)
+      if (syncWithStore) {
+        setSelectedDate(nextPeriodFormatted)
+      }
       return viewType === 'month' ? getMonthOfDate(nextPeriod) : getWeekOfDate(nextPeriodFormatted)
     })
-  }, [viewType, setSelectedDate])
+  }, [viewType, setSelectedDate, syncWithStore])
 
   const previous = useCallback(() => {
     setPeriod((currentPeriod) => {
@@ -57,10 +70,12 @@ export const useCalendarNavigation = (initialDate: IsoDateString, viewType: View
         viewType === 'month' ? addMonths(currentFirst, -1) : addWeeks(currentFirst, -1)
       const prevPeriodFormatted = formatISOLocale(prevPeriod)
       // Update selected date in store so stats update
-      setSelectedDate(prevPeriodFormatted)
+      if (syncWithStore) {
+        setSelectedDate(prevPeriodFormatted)
+      }
       return viewType === 'month' ? getMonthOfDate(prevPeriod) : getWeekOfDate(prevPeriodFormatted)
     })
-  }, [viewType, setSelectedDate])
+  }, [viewType, setSelectedDate, syncWithStore])
 
   const goToDate = useCallback(
     (date: IsoDateString) => {
