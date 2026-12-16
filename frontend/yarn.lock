@@ -1488,11 +1488,11 @@ __metadata:
   linkType: hard
 
 "@next/bundle-analyzer@npm:^15.5.14":
-  version: 15.5.14
-  resolution: "@next/bundle-analyzer@npm:15.5.14"
+  version: 15.5.31
+  resolution: "@next/bundle-analyzer@npm:15.5.31"
   dependencies:
     webpack-bundle-analyzer: "npm:4.10.1"
-  checksum: 10/2bcc5d4e7e8ebb41f5fbacec5a12f0baedee34461a2ef8332056904f87d4a07c7569c945741d173a9e0cd6bac17a3e606dd6ce9e3be7daa2b97847cb1a855bd1
+  checksum: 10/bba677e882d2d2a0dadde6ed939b57358015c4a93bce617537361791295c1d64d90d5e3452c124063058f7cd573990f6421843b9a569b28d9239bb8f31562fff
   languageName: node
   linkType: hard
 
